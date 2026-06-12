@@ -1,0 +1,680 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Послуги та ціни — BoldHive</title>
+  <meta name="description" content="Повний перелік послуг агенції BoldHive: SEO-просування, розробка сайтів, технічна підтримка. Прозорі ціни та пакетні пропозиції." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="images/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ── Tabs ── */
+    .tabs-wrap {
+      position: sticky;
+      top: 70px;
+      z-index: 90;
+      background: #fff;
+      border-bottom: 1px solid #e0e7ef;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .tabs-inner {
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      gap: 0;
+    }
+    .tabs-inner::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      padding: 18px 28px;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text-light);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      border-bottom: 3px solid transparent;
+      transition: color .2s, border-color .2s;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--cyan); }
+    .tab-btn.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+
+    /* ── Sections always visible ── */
+    .tab-panel { display: block; }
+    .section-anchor { scroll-margin-top: 130px; }
+
+    /* ── Service Row ── */
+    .service-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+      padding: 56px 0;
+      border-bottom: 1px solid #e8edf3;
+    }
+    .service-row:last-child { border-bottom: none; }
+    .sr-left {}
+    .sr-tag {
+      display: inline-block;
+      background: rgba(26,181,212,.1);
+      color: var(--cyan);
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    .sr-left h3 { font-size: 1.5rem; color: var(--navy); margin-bottom: 12px; }
+    .sr-left p { color: var(--text-light); line-height: 1.7; margin-bottom: 20px; }
+    .price-badge {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 20px;
+    }
+    .price-badge .from { font-size: .78rem; opacity: .7; }
+    .price-badge .amount { font-size: 1.4rem; font-weight: 700; color: var(--cyan); }
+    .price-badge .per { font-size: .78rem; opacity: .7; }
+    .sr-right {}
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .feat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-light);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: .86rem;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+    .feat-item i { color: var(--cyan); margin-top: 2px; flex-shrink: 0; }
+
+    /* ── Packages ── */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .pkg-card {
+      border-radius: 16px;
+      border: 1px solid #dde3ea;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .pkg-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,.1); }
+    .pkg-card.featured { border-color: var(--cyan); box-shadow: 0 6px 30px rgba(26,181,212,.15); }
+    .pkg-head {
+      background: var(--navy);
+      padding: 28px 24px 20px;
+      text-align: center;
+    }
+    .pkg-card.featured .pkg-head { background: linear-gradient(135deg, var(--cyan), #0e8fa8); }
+    .pkg-name { font-size: 1rem; font-weight: 700; color: rgba(255,255,255,.7); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .pkg-price { font-size: 2.4rem; font-weight: 800; color: #fff; }
+    .pkg-price span { font-size: .9rem; font-weight: 400; opacity: .7; }
+    .pkg-period { font-size: .8rem; color: rgba(255,255,255,.5); margin-top: 4px; }
+    .pkg-body { padding: 24px; }
+    .pkg-body ul { list-style: none; padding: 0; margin: 0 0 24px; }
+    .pkg-body ul li { padding: 8px 0; border-bottom: 1px solid #f0f4f8; font-size: .88rem; color: var(--text-dark); display: flex; align-items: center; gap: 10px; }
+    .pkg-body ul li:last-child { border-bottom: none; }
+    .pkg-body ul li i { color: var(--cyan); }
+
+    /* ── One-time table ── */
+    .price-table { width: 100%; border-collapse: collapse; margin-top: 32px; }
+    .price-table th { background: var(--navy); color: #fff; padding: 14px 20px; text-align: left; font-size: .88rem; }
+    .price-table td { padding: 14px 20px; border-bottom: 1px solid #e8edf3; font-size: .9rem; color: var(--text-dark); }
+    .price-table tr:last-child td { border-bottom: none; }
+    .price-table tr:nth-child(even) td { background: #f8fafc; }
+    .price-table .td-price { font-weight: 700; color: var(--cyan); white-space: nowrap; }
+
+    /* ── Extras ── */
+    .extras-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .extra-card {
+      background: #fff;
+      border: 1px solid #e0e7ef;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .extra-card i { font-size: 1.6rem; color: var(--cyan); margin-bottom: 12px; display: block; }
+    .extra-card h4 { font-size: .95rem; color: var(--navy); margin-bottom: 8px; }
+    .extra-card p { font-size: .83rem; color: var(--text-light); line-height: 1.55; }
+
+    /* ── FAQ ── */
+    .faq-list { max-width: 760px; margin: 32px auto 0; }
+    .faq-item { border-bottom: 1px solid #e0e7ef; }
+    .faq-q {
+      width: 100%; text-align: left; background: none; border: none;
+      padding: 20px 0; font-size: .97rem; font-weight: 600; color: var(--navy);
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq-q i { color: var(--cyan); transition: transform .3s; }
+    .faq-q.open i { transform: rotate(180deg); }
+    .faq-a { display: none; padding: 0 0 20px; font-size: .9rem; color: var(--text-light); line-height: 1.7; }
+    .faq-a.open { display: block; }
+
+    @media(max-width:900px) {
+      .service-row { grid-template-columns: 1fr; gap: 28px; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .extras-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media(max-width:600px) {
+      .feat-grid { grid-template-columns: 1fr; }
+      .extras-grid { grid-template-columns: 1fr; }
+      .tab-btn { padding: 14px 18px; font-size: .82rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <svg class="logo-icon" viewBox="0 0 38 38" fill="none"><polygon points="19,2 36,10 36,28 19,36 2,28 2,10" stroke="#1ab5d4" stroke-width="2.5" fill="none"/><polygon points="19,9 29,14 29,24 19,29 9,24 9,14" stroke="#1ab5d4" stroke-width="1.5" fill="rgba(26,181,212,0.12)"/></svg>
+      <span>BoldHive</span>
+    </a>
+    <nav class="main-nav">
+      <div class="nav-item"><a href="about.html" class="nav-link">Про нас</a></div>
+      <div class="nav-item dropdown">
+        <a href="prosuvannia.html" class="nav-link dropdown-toggle">Просування та оптимізація сайтів</a>
+        <div class="dropdown-menu">
+          <a href="local-seo.html">Локальна розкрутка сайту</a>
+          <a href="seo-audit.html">SEO аудит сайту</a>
+          <a href="web-analytics.html">Веб-аналітика та аудиторія</a>
+        </div>
+      </div>
+      <div class="nav-item dropdown">
+        <a href="rozrobka.html" class="nav-link dropdown-toggle">Розробка сайтів</a>
+        <div class="dropdown-menu">
+          <a href="internet-shop.html">Розробка інтернет-магазинів</a>
+          <a href="technical-support.html">Технічна підтримка сайтів</a>
+          <a href="web-design.html">Веб-дизайн</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="posluhy.html" class="nav-link active">Послуги та ціни</a></div>
+      <div class="nav-item"><a href="contact.html" class="nav-link">Контакти</a></div>
+    </nav>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="about.html">Про нас</a>
+  <a href="prosuvannia.html">Просування та оптимізація сайтів</a>
+  <a href="local-seo.html" class="sub-link">→ Локальна розкрутка</a>
+  <a href="seo-audit.html" class="sub-link">→ SEO аудит</a>
+  <a href="web-analytics.html" class="sub-link">→ Веб-аналітика</a>
+  <a href="rozrobka.html">Розробка сайтів</a>
+  <a href="internet-shop.html" class="sub-link">→ Інтернет-магазини</a>
+  <a href="technical-support.html" class="sub-link">→ Технічна підтримка</a>
+  <a href="web-design.html" class="sub-link">→ Веб-дизайн</a>
+  <a href="posluhy.html">Послуги та ціни</a>
+  <a href="contact.html">Контакти</a>
+</div>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumbs"><a href="index.html">Головна</a><span>/</span>Послуги та ціни</div>
+    <h1>Послуги та ціни</h1>
+    <p>Прозора вартість кожного напрямку роботи — без прихованих платежів і здивувань у рахунку</p>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="container">
+    <div class="tabs-inner" id="tabs">
+      <button class="tab-btn active" data-tab="seo">SEO-просування</button>
+      <button class="tab-btn" data-tab="rozrobka">Розробка сайтів</button>
+      <button class="tab-btn" data-tab="pakety">Комплексні пакети</button>
+      <button class="tab-btn" data-tab="razovi">Разові послуги</button>
+      <button class="tab-btn" data-tab="dodatkovi">Додаткові витрати</button>
+      <button class="tab-btn" data-tab="faq">FAQ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB: SEO ══════════ -->
+<div class="tab-panel section-anchor" id="tab-seo">
+  <div class="container">
+
+    <div class="service-row">
+      <div class="sr-left">
+        <span class="sr-tag">послуга 1</span>
+        <h3>Комплексне SEO-просування</h3>
+        <p>Повний цикл роботи з органічним трафіком: технічна оптимізація, семантика, контент, посилальна маса. Ми беремо сайт «під ключ» і системно виводимо його в топ пошукових систем.</p>
+        <div class="price-badge">
+          <span class="from">від</span>
+          <span class="amount">5 000 ₴</span>
+          <span class="per">/міс</span>
+        </div>
+      </div>
+      <div class="sr-right">
+        <div class="feat-grid">
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Технічний аудит сайту</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Збір семантичного ядра</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Оптимізація метатегів</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Побудова структури сайту</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Написання SEO-текстів</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Нарощування посилань</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Щомісячна звітність</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Аналіз конкурентів</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="sr-left">
+        <span class="sr-tag">послуга 2</span>
+        <h3>Локальна розкрутка</h3>
+        <p>Оптимізація під геозапити та Google Maps. Ідеально для бізнесів, які обслуговують конкретне місто або район: салони, клініки, кафе, магазини.</p>
+        <div class="price-badge">
+          <span class="from">від</span>
+          <span class="amount">3 000 ₴</span>
+          <span class="per">/міс</span>
+        </div>
+      </div>
+      <div class="sr-right">
+        <div class="feat-grid">
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Оптимізація Google Business</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Геотегування контенту</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Розміщення в каталогах</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Відгуки та репутація</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Локальні посилання</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Аналіз місцевих конкурентів</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="sr-left">
+        <span class="sr-tag">послуга 3</span>
+        <h3>SEO-аудит сайту</h3>
+        <p>Детальний аналіз поточного стану сайту: технічні помилки, проблеми з контентом, зовнішні фактори. Ви отримуєте чіткий план усунення недоліків.</p>
+        <div class="price-badge">
+          <span class="from">від</span>
+          <span class="amount">2 500 ₴</span>
+          <span class="per">разово</span>
+        </div>
+      </div>
+      <div class="sr-right">
+        <div class="feat-grid">
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Технічна перевірка</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Аналіз швидкості</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Перевірка контенту</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Аналіз посилальної бази</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Рекомендації з пріоритетами</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>PDF-звіт до 50 сторінок</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="sr-left">
+        <span class="sr-tag">послуга 4</span>
+        <h3>Веб-аналітика та аудиторія</h3>
+        <p>Налаштування та аналіз систем відстеження: Google Analytics 4, Search Console, теплові карти. Розуміємо поведінку користувачів і конвертуємо її на зростання.</p>
+        <div class="price-badge">
+          <span class="from">від</span>
+          <span class="amount">1 800 ₴</span>
+          <span class="per">/міс</span>
+        </div>
+      </div>
+      <div class="sr-right">
+        <div class="feat-grid">
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Налаштування GA4</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Відстеження конверсій</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Аналіз поведінки</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Сегментація аудиторії</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Дашборди зі звітами</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Рекомендації щомісяця</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ SEPARATOR ══ -->
+<div style="background:var(--bg-light);padding:40px 0;">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:20px;">
+      <div style="flex:1;height:1px;background:#dde3ea;"></div>
+      <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #dde3ea;border-radius:30px;padding:10px 24px;white-space:nowrap;">
+        <i class="fas fa-code" style="color:var(--cyan);font-size:1rem;"></i>
+        <span style="font-size:.95rem;font-weight:700;color:var(--navy);">Розробка сайтів</span>
+      </div>
+      <div style="flex:1;height:1px;background:#dde3ea;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB: РОЗРОБКА ══════════ -->
+<div class="tab-panel section-anchor" id="tab-rozrobka">
+  <div class="container">
+
+    <div class="service-row">
+      <div class="sr-left">
+        <span class="sr-tag">розробка 1</span>
+        <h3>Корпоративний сайт / Landing Page</h3>
+        <p>Сучасний сайт під ключ: від дизайн-концепції до публікації. Адаптивна верстка, SEO-структура, форми та інтеграції — все включено.</p>
+        <div class="price-badge">
+          <span class="from">від</span>
+          <span class="amount">12 000 ₴</span>
+          <span class="per">проект</span>
+        </div>
+      </div>
+      <div class="sr-right">
+        <div class="feat-grid">
+          <div class="feat-item"><i class="fas fa-check-circle"></i>UX-дизайн у Figma</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Адаптивна верстка</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>SEO-оптимізація структури</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Форми зворотного зв'язку</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Підключення аналітики</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>3 місяці підтримки</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="sr-left">
+        <span class="sr-tag">розробка 2</span>
+        <h3>Інтернет-магазин</h3>
+        <p>Повнофункціональний магазин з каталогом, кошиком, оплатою та адміністративною панеллю. Масштабується разом із вашим бізнесом.</p>
+        <div class="price-badge">
+          <span class="from">від</span>
+          <span class="amount">25 000 ₴</span>
+          <span class="per">проект</span>
+        </div>
+      </div>
+      <div class="sr-right">
+        <div class="feat-grid">
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Каталог товарів</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Кошик та оформлення</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Онлайн-оплата</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Особистий кабінет</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Адмін-панель</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>Інтеграція з CRM / 1C</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>SEO-оптимізація</div>
+          <div class="feat-item"><i class="fas fa-check-circle"></i>6 місяців підтримки</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ TAB: ПАКЕТИ ══════════ -->
+<div class="tab-panel section-anchor" id="tab-pakety">
+  <div class="container" style="padding-top:60px;padding-bottom:60px;">
+    <h2 class="section-title">Комплексні пакети просування</h2>
+    <div class="divider"></div>
+    <p style="text-align:center;color:var(--text-light);max-width:600px;margin:0 auto 8px;">Об'єднали найпотрібніше в готові пакети. Заощаджуєте час на узгодження — все включено.</p>
+    <div class="packages-grid">
+      <div class="pkg-card">
+        <div class="pkg-head">
+          <div class="pkg-name">Старт</div>
+          <div class="pkg-price">9 500 <span>₴</span></div>
+          <div class="pkg-period">/ місяць</div>
+        </div>
+        <div class="pkg-body">
+          <ul>
+            <li><i class="fas fa-check"></i>SEO-аудит і стратегія</li>
+            <li><i class="fas fa-check"></i>До 50 ключових слів</li>
+            <li><i class="fas fa-check"></i>Технічна оптимізація</li>
+            <li><i class="fas fa-check"></i>2 SEO-статті на місяць</li>
+            <li><i class="fas fa-check"></i>5 якісних посилань</li>
+            <li><i class="fas fa-check"></i>Звіт раз на місяць</li>
+          </ul>
+          <a href="contact.html" class="btn btn-cyan" style="width:100%;justify-content:center;">Обрати пакет</a>
+        </div>
+      </div>
+      <div class="pkg-card featured">
+        <div class="pkg-head">
+          <div class="pkg-name">Бізнес</div>
+          <div class="pkg-price">18 000 <span>₴</span></div>
+          <div class="pkg-period">/ місяць</div>
+        </div>
+        <div class="pkg-body">
+          <ul>
+            <li><i class="fas fa-check"></i>Все з пакету Старт</li>
+            <li><i class="fas fa-check"></i>До 200 ключових слів</li>
+            <li><i class="fas fa-check"></i>5 SEO-статей на місяць</li>
+            <li><i class="fas fa-check"></i>15 якісних посилань</li>
+            <li><i class="fas fa-check"></i>Налаштування аналітики</li>
+            <li><i class="fas fa-check"></i>Локальна оптимізація</li>
+            <li><i class="fas fa-check"></i>Звіт двічі на місяць</li>
+          </ul>
+          <a href="contact.html" class="btn btn-cyan" style="width:100%;justify-content:center;">Обрати пакет</a>
+        </div>
+      </div>
+      <div class="pkg-card">
+        <div class="pkg-head">
+          <div class="pkg-name">Максимум</div>
+          <div class="pkg-price">32 000 <span>₴</span></div>
+          <div class="pkg-period">/ місяць</div>
+        </div>
+        <div class="pkg-body">
+          <ul>
+            <li><i class="fas fa-check"></i>Все з пакету Бізнес</li>
+            <li><i class="fas fa-check"></i>Необмежена семантика</li>
+            <li><i class="fas fa-check"></i>10 статей на місяць</li>
+            <li><i class="fas fa-check"></i>30+ посилань</li>
+            <li><i class="fas fa-check"></i>Технічна підтримка сайту</li>
+            <li><i class="fas fa-check"></i>Пріоритетна комунікація</li>
+            <li><i class="fas fa-check"></i>Персональний менеджер</li>
+            <li><i class="fas fa-check"></i>Щотижневий звіт</li>
+          </ul>
+          <a href="contact.html" class="btn btn-cyan" style="width:100%;justify-content:center;">Обрати пакет</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB: РАЗОВІ ══════════ -->
+<div class="tab-panel section-anchor" id="tab-razovi">
+  <div class="container" style="padding-top:60px;padding-bottom:60px;">
+    <h2 class="section-title">Разові послуги</h2>
+    <div class="divider"></div>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Послуга</th>
+          <th>Опис</th>
+          <th>Вартість</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>SEO-аудит (базовий)</td><td>До 30 сторінок, технічний + on-page</td><td class="td-price">2 500 ₴</td></tr>
+        <tr><td>SEO-аудит (розширений)</td><td>До 200 сторінок, повний аналіз</td><td class="td-price">5 500 ₴</td></tr>
+        <tr><td>Збір семантичного ядра</td><td>Кластеризація, конкурентний аналіз</td><td class="td-price">3 000 ₴</td></tr>
+        <tr><td>SEO-текст (1 000 знаків)</td><td>Унікальний контент з оптимізацією</td><td class="td-price">280 ₴</td></tr>
+        <tr><td>Landing page</td><td>Одна сторінка, дизайн + верстка</td><td class="td-price">8 000 ₴</td></tr>
+        <tr><td>Корпоративний сайт (до 10 стор.)</td><td>Дизайн, верстка, CMS</td><td class="td-price">від 12 000 ₴</td></tr>
+        <tr><td>Налаштування GA4</td><td>Цілі, події, конверсії</td><td class="td-price">1 800 ₴</td></tr>
+        <tr><td>Технічна правка помилок</td><td>Виправлення до 20 помилок аудиту</td><td class="td-price">від 1 500 ₴</td></tr>
+        <tr><td>Прискорення сайту</td><td>PageSpeed оптимізація до 90+ балів</td><td class="td-price">від 2 000 ₴</td></tr>
+        <tr><td>Консультація (1 год)</td><td>SEO, стратегія, технічні питання</td><td class="td-price">800 ₴</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════ TAB: ДОДАТКОВІ ══════════ -->
+<div class="tab-panel section-anchor" id="tab-dodatkovi">
+  <div class="container" style="padding-top:60px;padding-bottom:60px;">
+    <h2 class="section-title">Додаткові витрати</h2>
+    <div class="divider"></div>
+    <p style="text-align:center;color:var(--text-light);max-width:600px;margin:0 auto 8px;">Ці витрати не входять у вартість послуг, але необхідні для реалізації проектів. Ми завжди заздалегідь узгоджуємо бюджет.</p>
+    <div class="extras-grid">
+      <div class="extra-card">
+        <i class="fas fa-server"></i>
+        <h4>Хостинг та домен</h4>
+        <p>Надійний хостинг для сайту та реєстрація домену. Від ~800 ₴/рік залежно від тарифу та провайдера.</p>
+      </div>
+      <div class="extra-card">
+        <i class="fas fa-link"></i>
+        <h4>Посилальний бюджет</h4>
+        <p>Вартість розміщення зовнішніх посилань на тематичних ресурсах. Обговорюється індивідуально по кожному проекту.</p>
+      </div>
+      <div class="extra-card">
+        <i class="fas fa-images"></i>
+        <h4>Стокові зображення</h4>
+        <p>Ліцензійні фото та ілюстрації для контенту сайту. Середня вартість — від 5 до 30 $ за зображення.</p>
+      </div>
+      <div class="extra-card">
+        <i class="fas fa-puzzle-piece"></i>
+        <h4>Платні плагіни / теми</h4>
+        <p>Деякі функції потребують преміум-розширень для CMS. Узгоджується до початку розробки.</p>
+      </div>
+      <div class="extra-card">
+        <i class="fas fa-ad"></i>
+        <h4>Рекламний бюджет</h4>
+        <p>Якщо додатково підключаємо платну рекламу (Google Ads), рекламний бюджет виділяється окремо від гонорару.</p>
+      </div>
+      <div class="extra-card">
+        <i class="fas fa-language"></i>
+        <h4>Переклад контенту</h4>
+        <p>Для мультимовних проектів — послуги перекладача. Орієнтовно 120–200 ₴ за 1 000 знаків.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TAB: FAQ ══════════ -->
+<div class="tab-panel section-anchor" id="tab-faq">
+  <div class="container" style="padding-top:60px;padding-bottom:60px;">
+    <h2 class="section-title">Часті запитання</h2>
+    <div class="divider"></div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Через скільки часу будуть видимі результати SEO? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Перші помітні зміни зазвичай з'являються через 2–3 місяці після старту робіт. Стабільне зростання трафіку — через 4–6 місяців. Терміни залежать від конкурентності ніші, поточного стану сайту та бюджету на посилання.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Чи гарантуєте ви позиції в топ-10? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Ніхто не може гарантувати конкретні позиції — пошукові системи самостійно визначають ранжування. Ми гарантуємо якісне виконання всіх роботи та прозоре звітування. Наш досвід показує стабільне зростання у 94% клієнтів.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Скільки коштує створити сайт під ключ? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Вартість корпоративного сайту — від 12 000 ₴, landing page — від 8 000 ₴, інтернет-магазину — від 25 000 ₴. Точна ціна залежить від функціональності, дизайну та строків. Після безкоштовної консультації ми надаємо деталізовану комерційну пропозицію.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Як відбувається звітування по проектам? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Щомісяця ви отримуєте звіт із переліком виконаних робіт, динамікою позицій та трафіку, планом на наступний місяць. У пакеті Максимум — щотижневі звіти. Завжди доступні для питань у робочий час через месенджер або email.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Чи можна зупинити або змінити пакет послуг? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Так. Ми працюємо без примусових довгострокових контрактів. Ви можете змінити пакет або призупинити послуги, попередивши нас за 14 днів. Ми зацікавлені в тому, щоб співпраця була комфортною та взаємовигідною.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Не знаєте, який пакет підійде?<br>Обговоримо завдання і підберемо оптимальне рішення</h2>
+    <a href="contact.html" class="btn btn-cyan">ОТРИМАТИ КОНСУЛЬТАЦІЮ</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg class="logo-icon" viewBox="0 0 38 38" fill="none"><polygon points="19,2 36,10 36,28 19,36 2,28 2,10" stroke="#1ab5d4" stroke-width="2.5" fill="none"/><polygon points="19,9 29,14 29,24 19,29 9,24 9,14" stroke="#1ab5d4" stroke-width="1.5" fill="rgba(26,181,212,0.12)"/></svg>
+          <span>BoldHive</span>
+        </a>
+        <p>Цифрова маркетингова агенція. Просуваємо бізнес в інтернеті з фокусом на реальний результат</p>
+      </div>
+      <div class="footer-col">
+        <h4>Послуги</h4>
+        <ul>
+          <li><a href="prosuvannia.html">SEO просування</a></li>
+          <li><a href="local-seo.html">Локальна розкрутка</a></li>
+          <li><a href="seo-audit.html">SEO аудит</a></li>
+          <li><a href="web-analytics.html">Веб-аналітика</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Розробка</h4>
+        <ul>
+          <li><a href="rozrobka.html">Розробка сайтів</a></li>
+          <li><a href="internet-shop.html">Інтернет-магазини</a></li>
+          <li><a href="technical-support.html">Технічна підтримка</a></li>
+          <li><a href="web-design.html">Веб-дизайн</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <p><i class="fas fa-phone" style="color:var(--cyan);margin-right:8px;"></i>+380 50 345 6789</p>
+        <p><i class="fas fa-envelope" style="color:var(--cyan);margin-right:8px;"></i>info@BoldHive.space</p>
+        <p><i class="fas fa-map-marker-alt" style="color:var(--cyan);margin-right:8px;"></i>с. Немичинці, Хмельницька обл.</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 BoldHive digital | SEO-просування та розробка сайтів</p></div>
+  </div>
+</footer>
+
+<div class="back-to-top" id="backToTop">▲</div>
+<script src="js/main.js"></script>
+<script>
+  // Tabs — scroll to section
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById('tab-' + btn.dataset.tab);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Highlight active tab on scroll
+  const sections = document.querySelectorAll('.section-anchor');
+  const tabsBar = document.querySelector('.tabs-wrap');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const id = e.target.id.replace('tab-', '');
+        tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+      }
+    });
+  }, { rootMargin: '-130px 0px -60% 0px', threshold: 0 });
+  sections.forEach(s => observer.observe(s));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const a = q.nextElementSibling;
+      const isOpen = a.classList.contains('open');
+      document.querySelectorAll('.faq-a').forEach(x => x.classList.remove('open'));
+      document.querySelectorAll('.faq-q').forEach(x => x.classList.remove('open'));
+      if (!isOpen) { a.classList.add('open'); q.classList.add('open'); }
+    });
+  });
+</script>
+</body>
+</html>

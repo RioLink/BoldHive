@@ -1,0 +1,475 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Про нас — BoldHive | Цифровий маркетинг</title>
+  <meta name="description" content="Дізнайтесь більше про агенцію BoldHive — команду фахівців з SEO-просування та розробки сайтів. Наша місія, цінності та досвід." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="images/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ── About Hero ── */
+    .about-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #162232 100%);
+      padding: 100px 0 80px;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(26,181,212,.08) 0%, transparent 60%);
+    }
+    .about-hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+    }
+    .about-hero-text h1 { font-size: 2.6rem; color: #fff; margin-bottom: 20px; line-height: 1.25; }
+    .about-hero-text h1 span { color: var(--cyan); }
+    .about-hero-text p { color: rgba(255,255,255,.75); font-size: 1.1rem; line-height: 1.7; margin-bottom: 30px; }
+    .about-hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .about-stat-box {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(26,181,212,.2);
+      border-radius: 12px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .about-stat-box .num { font-size: 2.2rem; font-weight: 700; color: var(--cyan); display: block; }
+    .about-stat-box .lbl { font-size: 0.82rem; color: rgba(255,255,255,.6); margin-top: 4px; display: block; text-transform: uppercase; letter-spacing: .5px; }
+
+    /* Floating bubbles */
+    .bubble { position: absolute; border-radius: 50%; opacity: .07; animation: floatBubble linear infinite; }
+    @keyframes floatBubble { 0%{transform:translateY(0) scale(1)} 50%{transform:translateY(-40px) scale(1.05)} 100%{transform:translateY(0) scale(1)} }
+
+    /* ── Who we are ── */
+    .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .who-text h2 { font-size: 2rem; color: var(--navy); margin-bottom: 20px; }
+    .who-text p { color: var(--text-light); line-height: 1.75; margin-bottom: 16px; }
+    .who-visual { position: relative; height: 320px; }
+    .card-back {
+      position: absolute; bottom: 0; right: 0;
+      width: 260px; height: 200px;
+      background: linear-gradient(135deg,#1ab5d4 0%,#0e8fa8 100%);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; font-weight: 800; color: rgba(255,255,255,.15);
+    }
+    .card-front {
+      position: absolute; top: 0; left: 0;
+      width: 260px; height: 200px;
+      background: var(--navy);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card-front .cf-tag { font-size: .7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--cyan); }
+    .card-front .cf-title { font-size: 1.1rem; color: #fff; font-weight: 600; }
+    .card-front .cf-bar-wrap { background: rgba(255,255,255,.1); border-radius: 4px; height: 6px; }
+    .card-front .cf-bar { background: var(--cyan); border-radius: 4px; height: 6px; width: 96%; }
+    .card-front .cf-pct { font-size: .85rem; color: var(--cyan); font-weight: 700; }
+
+    /* ── Skills ── */
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .tools-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .tool-badge {
+      background: var(--bg-light);
+      border: 1px solid #dde3ea;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: .82rem;
+      color: var(--text-dark);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tool-badge i { color: var(--cyan); }
+    .skill-bar-wrap { margin-bottom: 20px; }
+    .skill-bar-label { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: .88rem; font-weight: 600; color: var(--text-dark); }
+    .skill-bar-track { background: #e0e7ef; border-radius: 6px; height: 8px; overflow: hidden; }
+    .skill-bar-fill { background: linear-gradient(90deg,#1ab5d4,#0e8fa8); border-radius: 6px; height: 8px; width: 0; transition: width 1.2s ease; }
+
+    /* ── Timeline ── */
+    .timeline { position: relative; padding-left: 40px; }
+    .timeline::before { content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom,var(--cyan),transparent); }
+    .tl-item { position: relative; margin-bottom: 40px; opacity: 0; transform: translateX(-20px); transition: opacity .6s ease, transform .6s ease; }
+    .tl-item.visible { opacity: 1; transform: translateX(0); }
+    .tl-dot { position: absolute; left: -33px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--cyan); border: 3px solid #fff; box-shadow: 0 0 0 3px rgba(26,181,212,.25); }
+    .tl-year { font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--cyan); font-weight: 700; margin-bottom: 4px; }
+    .tl-title { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .tl-desc { font-size: .88rem; color: var(--text-light); line-height: 1.55; }
+
+    /* ── Team ── */
+    .team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+    .team-card { background: #fff; border-radius: 16px; padding: 32px 20px 24px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,.07); transition: transform .3s, box-shadow .3s; }
+    .team-card:hover { transform: translateY(-6px); box-shadow: 0 8px 32px rgba(0,0,0,.12); }
+    .team-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg,var(--cyan),#0e8fa8); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; font-size: 2rem; color: #fff; }
+    .team-name { font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .team-role { font-size: .82rem; color: var(--cyan); text-transform: uppercase; letter-spacing: .5px; }
+
+    /* ── Principles ── */
+    .principles-section { background: var(--navy); padding: 80px 0; }
+    .principles-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .principle-card { background: rgba(255,255,255,.05); border: 1px solid rgba(26,181,212,.15); border-radius: 14px; padding: 28px 24px; }
+    .principle-num { font-size: 2rem; font-weight: 800; color: rgba(26,181,212,.3); margin-bottom: 12px; }
+    .principle-title { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .principle-desc { font-size: .86rem; color: rgba(255,255,255,.6); line-height: 1.6; }
+
+    /* ── Partners ── */
+    .partners-strip { display: flex; gap: 32px; flex-wrap: wrap; align-items: center; justify-content: center; padding: 20px 0; }
+    .partner-logo { background: var(--bg-light); border-radius: 10px; padding: 14px 24px; font-size: .9rem; font-weight: 700; color: #8899aa; letter-spacing: .5px; }
+
+    @media(max-width:900px) {
+      .about-hero-inner, .who-grid, .skills-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .principles-grid { grid-template-columns: 1fr 1fr; }
+      .about-hero-text h1 { font-size: 1.9rem; }
+    }
+    @media(max-width:600px) {
+      .team-grid, .principles-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <svg class="logo-icon" viewBox="0 0 38 38" fill="none"><polygon points="19,2 36,10 36,28 19,36 2,28 2,10" stroke="#1ab5d4" stroke-width="2.5" fill="none"/><polygon points="19,9 29,14 29,24 19,29 9,24 9,14" stroke="#1ab5d4" stroke-width="1.5" fill="rgba(26,181,212,0.12)"/></svg>
+      <span>BoldHive</span>
+    </a>
+    <nav class="main-nav">
+      <div class="nav-item"><a href="about.html" class="nav-link active">Про нас</a></div>
+      <div class="nav-item dropdown">
+        <a href="prosuvannia.html" class="nav-link dropdown-toggle">Просування та оптимізація сайтів</a>
+        <div class="dropdown-menu">
+          <a href="local-seo.html">Локальна розкрутка сайту</a>
+          <a href="seo-audit.html">SEO аудит сайту</a>
+          <a href="web-analytics.html">Веб-аналітика та аудиторія</a>
+        </div>
+      </div>
+      <div class="nav-item dropdown">
+        <a href="rozrobka.html" class="nav-link dropdown-toggle">Розробка сайтів</a>
+        <div class="dropdown-menu">
+          <a href="internet-shop.html">Розробка інтернет-магазинів</a>
+          <a href="technical-support.html">Технічна підтримка сайтів</a>
+          <a href="web-design.html">Веб-дизайн</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="posluhy.html" class="nav-link">Послуги та ціни</a></div>
+      <div class="nav-item"><a href="contact.html" class="nav-link">Контакти</a></div>
+    </nav>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="about.html">Про нас</a>
+  <a href="prosuvannia.html">Просування та оптимізація сайтів</a>
+  <a href="local-seo.html" class="sub-link">→ Локальна розкрутка</a>
+  <a href="seo-audit.html" class="sub-link">→ SEO аудит</a>
+  <a href="web-analytics.html" class="sub-link">→ Веб-аналітика</a>
+  <a href="rozrobka.html">Розробка сайтів</a>
+  <a href="internet-shop.html" class="sub-link">→ Інтернет-магазини</a>
+  <a href="technical-support.html" class="sub-link">→ Технічна підтримка</a>
+  <a href="web-design.html" class="sub-link">→ Веб-дизайн</a>
+  <a href="posluhy.html">Послуги та ціни</a>
+  <a href="contact.html">Контакти</a>
+</div>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;">
+    <div class="bubble" style="width:320px;height:320px;background:var(--cyan);top:-80px;right:10%;animation-duration:8s;"></div>
+    <div class="bubble" style="width:180px;height:180px;background:var(--cyan);bottom:20px;left:5%;animation-duration:11s;animation-delay:-3s;"></div>
+  </div>
+  <div class="container">
+    <div class="about-hero-inner">
+      <div class="about-hero-text">
+        <div class="breadcrumbs" style="margin-bottom:20px;"><a href="index.html" style="color:rgba(255,255,255,.5);">Головна</a><span style="color:rgba(255,255,255,.3);margin:0 8px;">/</span><span style="color:var(--cyan);">Про нас</span></div>
+        <h1>Ми допомагаємо бізнесу рости<br><span>в цифровому середовищі</span></h1>
+        <p>BoldHive — команда практиків з SEO-просування та веб-розробки. Ми не просто налаштовуємо сайти — ми будуємо системи залучення клієнтів, які працюють стабільно та передбачувано.</p>
+        <a href="contact.html" class="btn btn-cyan">Обговорити проект</a>
+      </div>
+      <div class="about-hero-stats">
+        <div class="about-stat-box"><span class="num">4+</span><span class="lbl">Роки на ринку</span></div>
+        <div class="about-stat-box"><span class="num">130+</span><span class="lbl">Завершених проектів</span></div>
+        <div class="about-stat-box"><span class="num">96%</span><span class="lbl">Задоволених клієнтів</span></div>
+        <div class="about-stat-box"><span class="num">2×</span><span class="lbl">Середнє зростання трафіку</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE ARE -->
+<section class="content-section">
+  <div class="container">
+    <div class="who-grid">
+      <div class="who-text">
+        <h2>Хто ми такі</h2>
+        <p>BoldHive — це цифрова агенція, що спеціалізується на двох напрямках: SEO-просуванні та створенні сайтів. Ми починали як невелика команда ентузіастів і за кілька років виросли у злагоджений колектив фахівців із різним профілем — від аналітиків пошукових систем до UX-дизайнерів і front-end розробників.</p>
+        <p>Наша сила — у комплексному підході. Ми не просто «робимо SEO» або «верстаємо сайт», ми дивимося на бізнес клієнта цілісно: яка мета, хто цільова аудиторія, які конкуренти і де є точки зростання.</p>
+        <p>Кожен проект для нас — це довгострокова відповідальність, а не разова угода.</p>
+      </div>
+      <div class="who-visual">
+        <div class="card-back">96%</div>
+        <div class="card-front">
+          <span class="cf-tag">Задоволеність клієнтів</span>
+          <span class="cf-title">Результат, що говорить сам за себе</span>
+          <div>
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-size:.8rem;color:rgba(255,255,255,.5);">Повторні замовлення</span><span class="cf-pct">96%</span></div>
+            <div class="cf-bar-wrap"><div class="cf-bar"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section style="background:var(--bg-light);padding:80px 0;">
+  <div class="container">
+    <h2 class="section-title">Наші інструменти та компетенції</h2>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div>
+        <div class="tools-wrap">
+          <div class="tool-badge"><i class="fab fa-google"></i> Google Search Console</div>
+          <div class="tool-badge"><i class="fas fa-chart-bar"></i> Ahrefs</div>
+          <div class="tool-badge"><i class="fas fa-search"></i> Serpstat</div>
+          <div class="tool-badge"><i class="fab fa-wordpress"></i> WordPress</div>
+          <div class="tool-badge"><i class="fas fa-code"></i> HTML / CSS / JS</div>
+          <div class="tool-badge"><i class="fas fa-layer-group"></i> Figma</div>
+          <div class="tool-badge"><i class="fas fa-tachometer-alt"></i> PageSpeed</div>
+          <div class="tool-badge"><i class="fas fa-database"></i> MySQL</div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>SEO просування</span><span>94%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="94"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Розробка сайтів</span><span>91%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="91"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Веб-аналітика</span><span>88%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>UX / Веб-дизайн</span><span>85%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-label"><span>Технічна підтримка</span><span>90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="content-section">
+  <div class="container">
+    <h2 class="section-title">Наша історія</h2>
+    <div class="divider"></div>
+    <div style="max-width:680px;margin:0 auto;">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2021</div>
+          <div class="tl-title">Старт BoldHive</div>
+          <div class="tl-desc">Заснували агенцію з фокусом на SEO-просування для малого та середнього бізнесу. Перші 8 клієнтів — з особистих рекомендацій.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2022</div>
+          <div class="tl-title">Розширення команди та послуг</div>
+          <div class="tl-desc">Додали напрямок розробки сайтів. Команда виросла до 5 спеціалістів. Перший великий корпоративний клієнт із бюджетом понад 50 000 грн/міс.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2023</div>
+          <div class="tl-title">50+ активних проектів</div>
+          <div class="tl-desc">Перевалили позначку 50 одночасно активних проектів. Запустили власну методику SEO-аудиту, яка дозволяє виявити точки зростання за 5 днів.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2024</div>
+          <div class="tl-title">Вихід на нові регіони</div>
+          <div class="tl-desc">Почали працювати з клієнтами з Польщі та Чехії. Запустили послугу технічної підтримки сайтів. Середній ріст трафіку по клієнтах — +112%.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2025</div>
+          <div class="tl-title">130+ завершених проектів</div>
+          <div class="tl-desc">Понад 130 реалізованих проектів, 96% клієнтів повертаються або рекомендують нас. Продовжуємо розвиватись і вдосконалювати підходи.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section style="background:var(--bg-light);padding:80px 0;">
+  <div class="container">
+    <h2 class="section-title">Наша команда</h2>
+    <div class="divider"></div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+        <div class="team-name">Олексій Мороз</div>
+        <div class="team-role">CEO / Стратег</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar"><i class="fas fa-search"></i></div>
+        <div class="team-name">Ірина Савченко</div>
+        <div class="team-role">Head of SEO</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar"><i class="fas fa-code"></i></div>
+        <div class="team-name">Денис Коваль</div>
+        <div class="team-role">Lead Developer</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar"><i class="fas fa-paint-brush"></i></div>
+        <div class="team-name">Марія Бондар</div>
+        <div class="team-role">UX / Web Design</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section class="principles-section">
+  <div class="container">
+    <h2 class="section-title" style="color:#fff;">Наші принципи роботи</h2>
+    <div class="divider"></div>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <div class="principle-num">1</div>
+        <div class="principle-title">Прозорість</div>
+        <div class="principle-desc">Ми регулярно звітуємо про виконану роботу і не приховуємо результати — навіть якщо вони поки не такі, як очікувалось.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">2</div>
+        <div class="principle-title">Орієнтація на результат</div>
+        <div class="principle-desc">Нас цікавлять не «позиції заради позицій», а реальне зростання трафіку, заявок і продажів.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">3</div>
+        <div class="principle-title">Довгострокове партнерство</div>
+        <div class="principle-desc">Ми будуємо відносини, а не разові угоди. Більшість клієнтів працює з нами понад рік.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">4</div>
+        <div class="principle-title">Індивідуальний підхід</div>
+        <div class="principle-desc">Кожен проект унікальний. Ми не застосовуємо шаблонні рішення там, де потрібна адаптована стратегія.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">5</div>
+        <div class="principle-title">Постійне навчання</div>
+        <div class="principle-desc">Алгоритми пошукових систем змінюються. Ми стежимо за оновленнями та адаптуємось швидше за конкурентів.</div>
+      </div>
+      <div class="principle-card">
+        <div class="principle-num">6</div>
+        <div class="principle-title">Відповідальність</div>
+        <div class="principle-desc">Ми беремо на себе зобов'язання і виконуємо їх у строк. Якщо щось іде не так — говоримо про це відкрито.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="content-section">
+  <div class="container">
+    <h2 class="section-title">Наші партнери</h2>
+    <div class="divider"></div>
+    <div class="partners-strip">
+      <div class="partner-logo">GOOGLE PARTNER</div>
+      <div class="partner-logo">WORDPRESS</div>
+      <div class="partner-logo">AHREFS</div>
+      <div class="partner-logo">SERPSTAT</div>
+      <div class="partner-logo">FIGMA</div>
+      <div class="partner-logo">CLOUDFLARE</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Готові почати роботу разом?<br>Обговоримо ваш проект безкоштовно</h2>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="contact.html" class="btn btn-cyan">НАПИСАТИ НАМ</a>
+      <a href="posluhy.html" class="btn" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);">ПЕРЕГЛЯНУТИ ПОСЛУГИ</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <svg class="logo-icon" viewBox="0 0 38 38" fill="none"><polygon points="19,2 36,10 36,28 19,36 2,28 2,10" stroke="#1ab5d4" stroke-width="2.5" fill="none"/><polygon points="19,9 29,14 29,24 19,29 9,24 9,14" stroke="#1ab5d4" stroke-width="1.5" fill="rgba(26,181,212,0.12)"/></svg>
+          <span>BoldHive</span>
+        </a>
+        <p>Цифрова маркетингова агенція. Просуваємо бізнес в інтернеті з фокусом на реальний результат</p>
+      </div>
+      <div class="footer-col">
+        <h4>Послуги</h4>
+        <ul>
+          <li><a href="prosuvannia.html">SEO просування</a></li>
+          <li><a href="local-seo.html">Локальна розкрутка</a></li>
+          <li><a href="seo-audit.html">SEO аудит</a></li>
+          <li><a href="web-analytics.html">Веб-аналітика</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Розробка</h4>
+        <ul>
+          <li><a href="rozrobka.html">Розробка сайтів</a></li>
+          <li><a href="internet-shop.html">Інтернет-магазини</a></li>
+          <li><a href="technical-support.html">Технічна підтримка</a></li>
+          <li><a href="web-design.html">Веб-дизайн</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <p><i class="fas fa-phone" style="color:var(--cyan);margin-right:8px;"></i>+380 50 345 6789</p>
+        <p><i class="fas fa-envelope" style="color:var(--cyan);margin-right:8px;"></i>info@BoldHive.space</p>
+        <p><i class="fas fa-map-marker-alt" style="color:var(--cyan);margin-right:8px;"></i>с. Немичинці, Хмельницька обл.</p>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 BoldHive digital | SEO-просування та розробка сайтів</p></div>
+  </div>
+</footer>
+
+<div class="back-to-top" id="backToTop">▲</div>
+<script src="js/main.js"></script>
+<script>
+  // Skill bars animation
+  const fills = document.querySelectorAll('.skill-bar-fill');
+  const skillObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.style.width = e.target.dataset.width + '%'; skillObs.unobserve(e.target); } });
+  }, {threshold:.3});
+  fills.forEach(f => skillObs.observe(f));
+
+  // Timeline animation
+  const tlItems = document.querySelectorAll('.tl-item');
+  const tlObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); tlObs.unobserve(e.target); } });
+  }, {threshold:.2});
+  tlItems.forEach(i => tlObs.observe(i));
+</script>
+</body>
+</html>
