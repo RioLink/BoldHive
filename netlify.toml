@@ -1,0 +1,8 @@
+[[redirects]]
+  from = "/*"
+  to = "/:splat.html"
+  status = 200
+  conditions = {Language = ["uk"]}
+
+[build]
+  publish = "."
